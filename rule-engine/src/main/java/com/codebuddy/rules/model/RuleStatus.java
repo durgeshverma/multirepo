@@ -1,0 +1,5 @@
+package com.codebuddy.rules.model;
+
+public enum RuleStatus {
+    REJECTED, PENDING_APPROVAL, ACTIVE, INACTIVE, INACTIVATE_REQUESTED, REJECT_INACTIVATION, EDIT_REJECTED
+}

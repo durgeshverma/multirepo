@@ -1,0 +1,42 @@
+{
+  "rbccapital$qts": {
+    "name": "rbccapital$qts",
+    "clientId": "rbccapital",
+    "rules": [
+      {
+        "ruleId": "1",
+        "conditions": [
+          {
+            "operator": "EQUAL_TO",
+            "value": "USA",
+            "key": "country"
+          },
+          {
+            "operator": "IN",
+            "value": ["USD","CAD"],
+            "key": "currency"
+          }
+        ],
+        "action": "NOTIFY_ONLY",
+        "version": "1"
+      },
+      {
+        "ruleId": "2",
+        "conditions": [
+          {
+            "operator": "EQUAL_TO",
+            "value": "IND",
+            "key": "country"
+          },
+          {
+            "operator": "NOT_IN",
+            "value": ["USD","CAD","EUR","MEX"],
+            "key": "currency"
+          }
+        ],
+        "action": "NOTIFY_ONLY",
+        "version": "1"
+      }
+    ]
+  }
+}

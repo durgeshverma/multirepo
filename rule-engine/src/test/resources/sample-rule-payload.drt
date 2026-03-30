@@ -1,0 +1,37 @@
+template header
+
+ruleId
+name
+object
+conditional
+version
+action
+salience
+agentGroup
+drlName
+
+package com.codebuddy.rules.templates;
+
+import com.codebuddy.rules.model.RulePayload;
+import com.codebuddy.rules.model.RuleAction;
+import function com.codebuddy.rules.transformer.DRLMethodsUtil.debugRule;
+import function com.codebuddy.rules.transformer.DRLMethodsUtil.isInTimeWindow;
+import function com.codebuddy.rules.transformer.DRLMethodsUtil.isDayOfWeekSame;
+import function com.codebuddy.rules.transformer.DRLMethodsUtil.isDayOfMonthSame;
+import function com.codebuddy.rules.transformer.DRLMethodsUtil.isInExceptionTiming;
+import com.codebuddy.rules.model.TriggeredRule;
+
+dialect "java"
+template "business-context"
+rule "@{drlName}"
+    agenda-group "@{agentGroup}"
+    salience @{salience}
+    when
+        $parent: RulePayload($payload: payload)
+        @{object}(@{conditional}) from $parent.payload
+    then
+        TriggeredRule rule = new TriggeredRule("@{ruleId}", "@{version}");
+        $parent.getRulesTriggered().add(rule);
+        $parent.setFinalDecision(RuleAction.PASS_THRU);
+    end
+end template
